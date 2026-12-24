@@ -20,9 +20,7 @@
 	},
 	"scripts": {
 		"lint": "oxlint --type-aware --type-check",
-		"lint:fix": "oxlint --fix",
-		"storybook": "storybook dev -p 6006",
-		"build-storybook": "storybook build"
+		"lint:fix": "oxlint --fix"
 	},
 	"dependencies": {
 		"@nuxt/kit": "catalog:build",
@@ -31,12 +29,8 @@
 		"@vitejs/plugin-vue": "catalog:build"
 	},
 	"devDependencies": {
-		"@iconify-json/lucide": "catalog:frontend",
-		"@storybook/vue3-vite": "catalog:frontend",
 		"oxlint": "catalog:lint",
 		"oxlint-tsgolint": "catalog:lint",
-		"sb-addon-vue-csf": "catalog:frontend",
-		"storybook": "catalog:frontend",
 		"unocss": "catalog:frontend",
 		"vite": "catalog:build",
 		"vue": "catalog:frontend"
