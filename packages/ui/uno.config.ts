@@ -15,7 +15,7 @@ export default defineConfig({
 
 	content: {
 		pipeline: {
-			include: [/\.(vue|svelte|[jt]sx|stories.ts|mdx?|astro|elm|php|phtml|html)($|\?)/],
+			include: [/\.(vue|svelte|[jt]sx|mdx?|astro|elm|php|phtml|html)($|\?)/],
 		},
 	},
 });
