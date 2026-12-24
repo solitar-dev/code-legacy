@@ -21,8 +21,6 @@ catalogs:
     oxlint: ^1.62.0
     oxlint-tsgolint: ^0.16.0
     oxfmt: ^0.36.0
-    "stylelint": "^17.9.1"
-    "stylelint-config-standard": "^40.0.0"
   script:
     lefthook: ^2.1.6
   frontend:
