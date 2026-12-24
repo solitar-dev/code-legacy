@@ -8,9 +8,8 @@ export default defineNuxtConfig({
 		"nuxt-og-image",
 		"vue-sonner/nuxt",
 		"@nuxtjs/i18n",
-		"@solitar/ui/nuxt",
 	],
-	css: ["@solitar/assets/solitar.css", "~/assets/css/main.css"],
+	css: ["~/assets/css/solitar.css", "~/assets/css/main.css"],
 	srcDir: "src/app",
 	dir: {
 		public: "src/public",
