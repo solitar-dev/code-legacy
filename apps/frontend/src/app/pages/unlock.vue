@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const route = useRoute();
 
-const shortCode = route.query.c!.toString();
+const shortCode = typeof route.query.c === "string" ? route.query.c : "";
 
 if (!shortCode) {
 	await navigateTo("/");
@@ -9,5 +9,5 @@ if (!shortCode) {
 </script>
 
 <template>
-	<UnlockForm :short-code />
+	<UnlockForm v-if="shortCode" :short-code />
 </template>

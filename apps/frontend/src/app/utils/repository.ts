@@ -17,11 +17,6 @@ export type UrlShortenerBody = {
 	expireTime?: string;
 };
 
-type GetLongUrlBody = {
-	shortCode: string;
-	password?: string;
-};
-
 export const repository = <T>(fetch: $Fetch<T, NitroFetchRequest>) => ({
 	async getStatisticData(): Promise<StatisticData> {
 		return fetch<StatisticData>("/statistics");
@@ -32,11 +27,12 @@ export const repository = <T>(fetch: $Fetch<T, NitroFetchRequest>) => ({
 			body,
 		});
 	},
-	async getLongUrl(body: GetLongUrlBody): Promise<string> {
-		const data = await fetch<{ originalUrl: string }>("/forward", {
-			method: "post",
-			body,
-		});
+	async getLongUrl(shortCode: string, password?: string): Promise<string> {
+		const path = `/forward/${encodeURIComponent(shortCode)}`;
+		const data = await fetch<{ originalUrl: string }>(
+			path,
+			password === undefined ? { retry: 0 } : { method: "post", body: { password } },
+		);
 
 		return data.originalUrl;
 	},
