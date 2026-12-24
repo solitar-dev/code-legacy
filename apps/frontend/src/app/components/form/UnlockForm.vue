@@ -37,21 +37,30 @@ async function unlock() {
 	const { password } = result.data;
 
 	try {
-		const originalUrl = await urlRepository.getLongUrl({ shortCode, password });
+		const originalUrl = await urlRepository.getLongUrl(shortCode, password);
 
 		await navigateTo(originalUrl, {
 			external: true,
 			redirectCode: 301,
 		});
-	} catch (error: any) {
-		const e = error.data as { code: ErrorCode };
+	} catch (error) {
+		const problem = getApiProblem(error);
 
-		switch (e.code) {
+		switch (problem?.code) {
 			case ErrorCode.INCORRECT_PASSWORD:
 				$toast.error($t("error.incorrect_password"));
 				break;
 			case ErrorCode.URL_NOT_FOUND:
 				$toast.error($t("error.url_not_found"));
+				break;
+			case ErrorCode.URL_EXPIRED:
+				$toast.error($t("error.url_expired"));
+				break;
+			case ErrorCode.URL_DISABLED:
+				$toast.error($t("error.url_disabled"));
+				break;
+			case ErrorCode.VALIDATION_ERROR:
+				$toast.error(getValidationMessage(problem) ?? $t("error.default"));
 				break;
 			default:
 				$toast.error($t("error.default"));

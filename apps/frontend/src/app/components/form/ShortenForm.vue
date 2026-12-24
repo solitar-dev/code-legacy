@@ -74,12 +74,15 @@ async function onSubmit() {
 
 		shortenUrl.value = joinURL(siteConfig.url, data.shortCode);
 		openModal();
-	} catch (error: any) {
-		const e = error.data as { code: ErrorCode };
+	} catch (error) {
+		const problem = getApiProblem(error);
 
-		switch (e.code) {
-			case ErrorCode.SHORT_CODE_CONFLICT:
+		switch (problem?.code) {
+			case ErrorCode.ALIAS_ALREADY_EXISTS:
 				$toast.error($t("error.short_code_conflict"));
+				break;
+			case ErrorCode.VALIDATION_ERROR:
+				$toast.error(getValidationMessage(problem) ?? $t("error.default"));
 				break;
 			default:
 				$toast.error($t("error.default"));
