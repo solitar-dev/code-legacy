@@ -1,5 +1,5 @@
 import { defineConfig, presetIcons, transformerVariantGroup } from "unocss";
-import { presetSolitar } from "@solitar/tooling-config/uno";
+import { presetSolitar } from "./uno-preset";
 
 export default defineConfig({
 	presets: [
